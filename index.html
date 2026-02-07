@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visor de Documentación</title>
+    <style>
+        body { font-family: -apple-system, sans-serif; background: #f4f4f9; margin: 0; padding: 20px; text-align: center; }
+        .card { background: white; padding: 15px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        h2 { color: #333; font-size: 1.2rem; }
+        img { max-width: 100%; border-radius: 8px; margin-top: 10px; display: none; }
+        .error { color: #cc0000; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>INE Frontal</h2>
+        <div id="msg1">Cargando...</div>
+        <img id="foto1" alt="INE Frontal">
+    </div>
+
+    <div class="card">
+        <h2>INE Reverso</h2>
+        <div id="msg2">Cargando...</div>
+        <img id="foto2" alt="INE Reverso">
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const f1 = urlParams.get('f1'); // ID de la foto 1
+        const f2 = urlParams.get('f2'); // ID de la foto 2
+        const baseUrl = "https://storage.tally.so/private/";
+
+        function cargarImagen(id, imgElementId, msgElementId) {
+            const img = document.getElementById(imgElementId);
+            const msg = document.getElementById(msgElementId);
+            if (id) {
+                img.src = baseUrl + id;
+                img.style.display = "block";
+                msg.style.display = "none";
+            } else {
+                msg.innerHTML = "<span class='error'>No adjuntada</span>";
+            }
+        }
+
+        cargarImagen(f1, 'foto1', 'msg1');
+        cargarImagen(f2, 'foto2', 'msg2');
+    </script>
+</body>
+</html>
